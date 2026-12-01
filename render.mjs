@@ -106,7 +106,7 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" 
   </g>
 
   <!-- ===== kitten head ===== -->
-  <g transform="rotate(-3 512 430)">
+  <g transform="rotate(-6 512 430) translate(0 -8)">
     <!-- ears -->
     <path d="M 340 330 Q 330 210 420 252 Q 452 268 448 330 Z" fill="url(#fur)"/>
     <path d="M 684 330 Q 694 210 604 252 Q 572 268 576 330 Z" fill="url(#fur)"/>
@@ -118,60 +118,66 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" 
 
     <!-- head -->
     <ellipse cx="512" cy="420" rx="205" ry="185" fill="url(#fur)"/>
-    <!-- ginger tabby tufts on the forehead: a few irregular, varied-size
-         tufts blending into the cream fur — no band, no regular row -->
-    <g fill="url(#ginger)" opacity="0.88" filter="url(#soft)">
-      <ellipse cx="428" cy="282" rx="36" ry="24" transform="rotate(-24 428 282)"/>
-      <ellipse cx="596" cy="278" rx="30" ry="22" transform="rotate(20 596 278)"/>
-      <ellipse cx="512" cy="264" rx="18" ry="14" transform="rotate(6 512 264)"/>
-      <ellipse cx="462" cy="312" rx="15" ry="11" transform="rotate(-32 462 312)"/>
-      <ellipse cx="566" cy="308" rx="13" ry="10" transform="rotate(28 566 308)"/>
+    <!-- ginger tabby markings: four short tapered stripes running down
+         from the crown, fading into the cream fur — fur markings, not
+         blotches -->
+    <g fill="#e8a558" opacity="0.42">
+      <path d="M 512 242 q 8 26 3 46 q -2 9 -6 9 q -5 0 -6 -11 q -1 -22 9 -44 Z"/>
+      <path d="M 458 254 q 12 21 12 39 q 0 8 -5 8 q -5 -1 -7 -10 q -4 -19 0 -37 Z"/>
+      <path d="M 566 254 q -12 21 -12 39 q 0 8 5 8 q 5 -1 7 -10 q 4 -19 0 -37 Z"/>
+      <path d="M 412 280 q 13 15 17 30 q 2 7 -2 8 q -5 1 -8 -7 q -7 -15 -7 -31 Z"/>
+      <path d="M 612 280 q -13 15 -17 30 q -2 7 2 8 q 5 1 8 -7 q 7 -15 7 -31 Z"/>
     </g>
-    <!-- two short tabby stripes sitting on the big tufts -->
-    <path d="M 420 268 q 6 16 -2 24" stroke="#dd8f3e" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
-    <path d="M 596 266 q -4 14 2 22" stroke="#dd8f3e" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
-    <!-- cheek fluff -->
-    <path d="M 322 470 q -18 26 4 44 q 20 14 34 -4" stroke="#f0d5a4" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9"/>
-    <path d="M 702 470 q 18 26 -4 44 q -20 14 -34 -4" stroke="#f0d5a4" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <!-- soft jaw fur tufts at the cheeks -->
+    <path d="M 318 452 q -10 22 6 38 q -2 -20 4 -34 Z" fill="#f0d5a4" opacity="0.8"/>
+    <path d="M 706 452 q 10 22 -6 38 q 2 -20 -4 -34 Z" fill="#f0d5a4" opacity="0.8"/>
 
-    <!-- eyes: sleepy half-lidded, gazing down toward the yarn ball -->
-    <g>
-      <ellipse cx="420" cy="424" rx="52" ry="50" fill="#ffffff"/>
-      <ellipse cx="604" cy="424" rx="52" ry="50" fill="#ffffff"/>
-      <circle cx="436" cy="448" r="26" fill="#5a3d24"/>
-      <circle cx="620" cy="448" r="26" fill="#5a3d24"/>
-      <circle cx="436" cy="448" r="12" fill="#2b1d10"/>
-      <circle cx="620" cy="448" r="12" fill="#2b1d10"/>
-      <circle cx="428" cy="440" r="8" fill="#ffffff"/>
-      <circle cx="612" cy="440" r="8" fill="#ffffff"/>
-      <!-- sleepy upper lids, clipped to each eye -->
-      <g clip-path="url(#eyeL)"><path d="M 368 374 L 472 374 L 472 424 Q 420 410 368 424 Z" fill="#fbeecf"/></g>
-      <g clip-path="url(#eyeR)"><path d="M 552 374 L 656 374 L 656 424 Q 604 410 552 424 Z" fill="#fbeecf"/></g>
-      <!-- soft lid lines -->
-      <path d="M 372 418 Q 420 406 468 418" stroke="#d9b98a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
-      <path d="M 556 418 Q 604 406 652 418" stroke="#d9b98a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <!-- eyes: fully closed in the yawn — soft downward arcs, tiny lashes.
+         Closed eyes are what make the yawn read as sleepy, not surprised -->
+    <g stroke="#7a5230" stroke-linecap="round" fill="none">
+      <path d="M 370 428 Q 420 456 470 428" stroke-width="9"/>
+      <path d="M 554 428 Q 604 456 654 428" stroke-width="9"/>
+      <path d="M 382 442 q -6 8 -13 10" stroke-width="5"/>
+      <path d="M 458 442 q 6 8 13 10" stroke-width="5"/>
+      <path d="M 566 442 q -6 8 -13 10" stroke-width="5"/>
+      <path d="M 642 442 q 6 8 13 10" stroke-width="5"/>
     </g>
+    <!-- gentle closed-lid shading above each eye -->
+    <path d="M 374 414 Q 420 400 466 414" stroke="#e3c496" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+    <path d="M 558 414 Q 604 400 650 414" stroke="#e3c496" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
 
     <!-- nose -->
     <path d="M 496 486 Q 512 478 528 486 Q 528 502 512 508 Q 496 502 496 486 Z" fill="#e78a97"/>
     <path d="M 496 486 Q 512 478 528 486 Q 528 496 512 500 Q 496 496 496 486 Z" fill="#f2a3ae"/>
 
-    <!-- soft sleepy yawn: modest open mouth, pink tongue -->
-    <ellipse cx="512" cy="548" rx="30" ry="25" fill="#8a3a40"/>
-    <ellipse cx="512" cy="548" rx="30" ry="25" fill="none" stroke="#b06a4a" stroke-width="3" opacity="0.5"/>
-    <ellipse cx="512" cy="559" rx="19" ry="13" fill="url(#tongue)"/>
-    <path d="M 512 561 q 0 5 -2 8" stroke="#d95f73" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <!-- BIG sleepy yawn: wide open oval, dark interior, pink tongue
+         curling at the bottom, two tiny teeth at the top -->
+    <ellipse cx="512" cy="552" rx="46" ry="42" fill="#7a2e38"/>
+    <ellipse cx="512" cy="552" rx="46" ry="42" fill="none" stroke="#b06a4a" stroke-width="3" opacity="0.55"/>
+    <!-- tongue, large and clearly visible -->
+    <path d="M 482 578 Q 512 556 542 578 Q 540 596 512 596 Q 484 596 482 578 Z" fill="url(#tongue)"/>
+    <path d="M 512 578 q 0 8 -2 13" stroke="#d95f73" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <!-- two tiny upper teeth hanging from the top of the mouth -->
+    <path d="M 490 522 L 506 522 L 498 540 Z" fill="#fffdf6"/>
+    <path d="M 518 522 L 534 522 L 526 540 Z" fill="#fffdf6"/>
+    <!-- soft chin shading under the yawn -->
+    <path d="M 484 600 Q 512 612 540 600" stroke="#e3c496" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
     <!-- upper lip line above the yawn -->
-    <path d="M 490 520 Q 512 513 534 520" stroke="#b06a4a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+    <path d="M 484 516 Q 512 508 540 516" stroke="#b06a4a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
 
     <!-- whiskers: short, soft, rooted at the muzzle beside the nose -->
     <g stroke="#c2a37e" stroke-width="3" stroke-linecap="round" opacity="0.75">
-      <path d="M 482 496 Q 440 488 404 480"/>
-      <path d="M 484 512 Q 446 512 412 514"/>
-      <path d="M 486 526 Q 452 534 420 542"/>
-      <path d="M 542 496 Q 584 488 620 480"/>
-      <path d="M 540 512 Q 578 512 612 514"/>
-      <path d="M 538 526 Q 572 534 604 542"/>
+      <path d="M 480 494 Q 438 484 402 474"/>
+      <path d="M 478 508 Q 442 506 410 506"/>
+      <path d="M 476 522 Q 444 526 414 532"/>
+      <path d="M 544 494 Q 586 484 622 474"/>
+      <path d="M 546 508 Q 582 506 614 506"/>
+      <path d="M 548 522 Q 580 526 610 532"/>
+    </g>
+    <!-- muzzle dots the whiskers grow from -->
+    <g fill="#c2a37e" opacity="0.7">
+      <circle cx="484" cy="496" r="2.5"/><circle cx="482" cy="510" r="2.5"/><circle cx="480" cy="524" r="2.5"/>
+      <circle cx="540" cy="496" r="2.5"/><circle cx="542" cy="510" r="2.5"/><circle cx="544" cy="524" r="2.5"/>
     </g>
     <!-- blush -->
     <ellipse cx="372" cy="512" rx="26" ry="16" fill="#f7b8a0" opacity="0.55"/>

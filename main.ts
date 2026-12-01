@@ -57,7 +57,7 @@ const dossier = {
   competition: "u-mfnakmal-cutest-cat-picture-showdown-f9f5e429",
   title: "Cutest Cat Picture Showdown",
   description:
-    "A tiny cream-and-ginger kitten wedged in a cardboard box, caught mid-yawn with sleepy half-lidded eyes looking down toward the yarn ball, rendered from authored SVG code.",
+    "A tiny cream-and-ginger kitten wedged in a cardboard box, caught mid-yawn with eyes closed and head tilted up, big yawn showing a pink tongue and two tiny teeth, rendered from authored SVG code.",
 };
 writeFileSync(join(outDir, "dossier.json"), JSON.stringify(dossier, null, 2) + "\n");
 console.log(`entry.png OK: ${width}x${height}, ${size} bytes, sha256 ${dossier.sha256}`);
