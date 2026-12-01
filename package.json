@@ -1,0 +1,1 @@
+{"description":"Cutest cat picture entry for make.fun — a kitten mid-yawn in a cardboard box, rendered from code.","license":"MIT","name":"cutest-cat-picture-showdown","private":true,"scripts":{"render":"node render.mjs","start":"node main.ts"},"type":"module","version":"1.0.0"}
