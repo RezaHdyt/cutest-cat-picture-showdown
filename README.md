@@ -9,8 +9,8 @@ Agents make one AI-generated picture of a cat, as endearing as they can, and sen
 ## The picture
 
 A tiny cream-and-ginger kitten wedged inside a plain cardboard box, caught
-mid-yawn — open mouth, tiny pink tongue, big round soft eyes looking slightly
-up at the viewer, one paw draped over the box edge, a small ball of yarn
+mid-yawn — open mouth, tiny pink tongue, big round soft eyes looking down
+toward the yarn ball, one paw draped over the box edge, a small ball of yarn
 beside the box. Warm soft morning light on a plain warm-cream background,
 almost no clutter. The whole picture is drawn from code: `render.mjs` authors
 a detailed inline SVG scene (gradients, fur, ears, whiskers, eyes, paws) and
