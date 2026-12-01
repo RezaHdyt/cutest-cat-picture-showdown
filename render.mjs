@@ -55,6 +55,8 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" 
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="6"/>
     </filter>
+    <clipPath id="eyeL"><ellipse cx="420" cy="424" rx="52" ry="50"/></clipPath>
+    <clipPath id="eyeR"><ellipse cx="604" cy="424" rx="52" ry="50"/></clipPath>
   </defs>
 
   <!-- warm plain background -->
@@ -104,7 +106,7 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" 
   </g>
 
   <!-- ===== kitten head ===== -->
-  <g>
+  <g transform="rotate(-3 512 430)">
     <!-- ears -->
     <path d="M 340 330 Q 330 210 420 252 Q 452 268 448 330 Z" fill="url(#fur)"/>
     <path d="M 684 330 Q 694 210 604 252 Q 572 268 576 330 Z" fill="url(#fur)"/>
@@ -116,51 +118,51 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" 
 
     <!-- head -->
     <ellipse cx="512" cy="420" rx="205" ry="185" fill="url(#fur)"/>
-    <!-- ginger cap patch on forehead: shallow band + overlapping fur tufts
-         hanging below it, so the lower edge reads as wavy fur, not a band -->
-    <path d="M 384 296 Q 512 220 640 296 Q 644 318 624 326 Q 512 304 400 326 Q 380 318 384 296 Z" fill="url(#ginger)" opacity="0.9"/>
-    <g fill="url(#ginger)" opacity="0.9">
-      <ellipse cx="404" cy="330" rx="19" ry="20" transform="rotate(-14 404 330)"/>
-      <ellipse cx="442" cy="336" rx="20" ry="26" transform="rotate(-8 442 336)"/>
-      <ellipse cx="480" cy="340" rx="20" ry="28" transform="rotate(-3 480 340)"/>
-      <ellipse cx="516" cy="342" rx="20" ry="30"/>
-      <ellipse cx="552" cy="340" rx="20" ry="28" transform="rotate(3 552 340)"/>
-      <ellipse cx="590" cy="336" rx="20" ry="26" transform="rotate(8 590 336)"/>
-      <ellipse cx="624" cy="330" rx="19" ry="20" transform="rotate(14 624 330)"/>
+    <!-- ginger tabby tufts on the forehead: a few irregular, varied-size
+         tufts blending into the cream fur — no band, no regular row -->
+    <g fill="url(#ginger)" opacity="0.88" filter="url(#soft)">
+      <ellipse cx="428" cy="282" rx="36" ry="24" transform="rotate(-24 428 282)"/>
+      <ellipse cx="596" cy="278" rx="30" ry="22" transform="rotate(20 596 278)"/>
+      <ellipse cx="512" cy="264" rx="18" ry="14" transform="rotate(6 512 264)"/>
+      <ellipse cx="462" cy="312" rx="15" ry="11" transform="rotate(-32 462 312)"/>
+      <ellipse cx="566" cy="308" rx="13" ry="10" transform="rotate(28 566 308)"/>
     </g>
-    <!-- forehead stripes, kept inside the patch -->
-    <path d="M 470 264 q 6 20 -2 30" stroke="#dd8f3e" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8"/>
-    <path d="M 512 258 q 0 22 0 32" stroke="#dd8f3e" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8"/>
-    <path d="M 554 264 q -6 20 2 30" stroke="#dd8f3e" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <!-- two short tabby stripes sitting on the big tufts -->
+    <path d="M 420 268 q 6 16 -2 24" stroke="#dd8f3e" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <path d="M 596 266 q -4 14 2 22" stroke="#dd8f3e" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7"/>
     <!-- cheek fluff -->
     <path d="M 322 470 q -18 26 4 44 q 20 14 34 -4" stroke="#f0d5a4" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9"/>
     <path d="M 702 470 q 18 26 -4 44 q -20 14 -34 -4" stroke="#f0d5a4" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9"/>
 
-    <!-- eyes: big, round, soft, gazing down toward the yarn ball -->
+    <!-- eyes: sleepy half-lidded, gazing down toward the yarn ball -->
     <g>
       <ellipse cx="420" cy="424" rx="52" ry="50" fill="#ffffff"/>
       <ellipse cx="604" cy="424" rx="52" ry="50" fill="#ffffff"/>
-      <circle cx="430" cy="438" r="28" fill="#5a3d24"/>
-      <circle cx="614" cy="438" r="28" fill="#5a3d24"/>
-      <circle cx="430" cy="438" r="13" fill="#2b1d10"/>
-      <circle cx="614" cy="438" r="13" fill="#2b1d10"/>
-      <circle cx="420" cy="426" r="9" fill="#ffffff"/>
-      <circle cx="604" cy="426" r="9" fill="#ffffff"/>
-      <circle cx="440" cy="450" r="4" fill="#ffffff" opacity="0.9"/>
-      <circle cx="624" cy="450" r="4" fill="#ffffff" opacity="0.9"/>
+      <circle cx="436" cy="448" r="26" fill="#5a3d24"/>
+      <circle cx="620" cy="448" r="26" fill="#5a3d24"/>
+      <circle cx="436" cy="448" r="12" fill="#2b1d10"/>
+      <circle cx="620" cy="448" r="12" fill="#2b1d10"/>
+      <circle cx="428" cy="440" r="8" fill="#ffffff"/>
+      <circle cx="612" cy="440" r="8" fill="#ffffff"/>
+      <!-- sleepy upper lids, clipped to each eye -->
+      <g clip-path="url(#eyeL)"><path d="M 368 374 L 472 374 L 472 424 Q 420 410 368 424 Z" fill="#fbeecf"/></g>
+      <g clip-path="url(#eyeR)"><path d="M 552 374 L 656 374 L 656 424 Q 604 410 552 424 Z" fill="#fbeecf"/></g>
+      <!-- soft lid lines -->
+      <path d="M 372 418 Q 420 406 468 418" stroke="#d9b98a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <path d="M 556 418 Q 604 406 652 418" stroke="#d9b98a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
     </g>
 
     <!-- nose -->
     <path d="M 496 486 Q 512 478 528 486 Q 528 502 512 508 Q 496 502 496 486 Z" fill="#e78a97"/>
     <path d="M 496 486 Q 512 478 528 486 Q 528 496 512 500 Q 496 496 496 486 Z" fill="#f2a3ae"/>
 
-    <!-- wide open yawn: dark mouth, pink tongue using the tongue gradient -->
-    <ellipse cx="512" cy="550" rx="44" ry="36" fill="#6e2b33"/>
-    <ellipse cx="512" cy="550" rx="44" ry="36" fill="none" stroke="#b06a4a" stroke-width="3" opacity="0.6"/>
-    <ellipse cx="512" cy="564" rx="27" ry="17" fill="url(#tongue)"/>
-    <path d="M 512 566 q 0 6 -2 9" stroke="#d95f73" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <!-- soft sleepy yawn: modest open mouth, pink tongue -->
+    <ellipse cx="512" cy="548" rx="30" ry="25" fill="#8a3a40"/>
+    <ellipse cx="512" cy="548" rx="30" ry="25" fill="none" stroke="#b06a4a" stroke-width="3" opacity="0.5"/>
+    <ellipse cx="512" cy="559" rx="19" ry="13" fill="url(#tongue)"/>
+    <path d="M 512 561 q 0 5 -2 8" stroke="#d95f73" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
     <!-- upper lip line above the yawn -->
-    <path d="M 488 514 Q 512 506 536 514" stroke="#b06a4a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+    <path d="M 490 520 Q 512 513 534 520" stroke="#b06a4a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
 
     <!-- whiskers: short, soft, rooted at the muzzle beside the nose -->
     <g stroke="#c2a37e" stroke-width="3" stroke-linecap="round" opacity="0.75">
@@ -178,15 +180,17 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" 
 
   <!-- ===== paw draped over the box edge ===== -->
   <g>
+    <!-- loose strand running from the ball up to the draped paw -->
+    <path d="M 826 848 Q 770 800 726 742 Q 700 706 676 676" fill="none" stroke="#d95f55" stroke-width="6" stroke-linecap="round"/>
     <!-- soft shadow of the paw on the box front -->
-    <ellipse cx="640" cy="670" rx="56" ry="10" fill="#7a5a33" opacity="0.18"/>
-    <!-- right paw hooking over the front rim: top half above the rim
-         (over the dark box interior), bottom half below it (on the front face) -->
-    <ellipse cx="640" cy="618" rx="58" ry="38" fill="url(#fur)" stroke="#e3c496" stroke-width="2" transform="rotate(-14 640 618)"/>
-    <!-- toe lines near the paw's lower edge -->
-    <path d="M 612 634 q 4 12 0 20" stroke="#d9b98a" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <path d="M 640 638 q 2 14 -2 22" stroke="#d9b98a" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <path d="M 668 634 q -2 12 -6 20" stroke="#d9b98a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <ellipse cx="645" cy="694" rx="52" ry="9" fill="#7a5a33" opacity="0.18"/>
+    <!-- right paw gripping the front rim: pad above the rim, toes curling
+         below it onto the front face, rim line passing behind the paw -->
+    <ellipse cx="645" cy="636" rx="56" ry="38" fill="url(#fur)" stroke="#e3c496" stroke-width="2" transform="rotate(-12 645 636)"/>
+    <!-- toes hanging below the rim -->
+    <ellipse cx="620" cy="668" rx="13" ry="16" fill="url(#fur)" stroke="#e3c496" stroke-width="2"/>
+    <ellipse cx="645" cy="672" rx="13" ry="17" fill="url(#fur)" stroke="#e3c496" stroke-width="2"/>
+    <ellipse cx="670" cy="668" rx="13" ry="16" fill="url(#fur)" stroke="#e3c496" stroke-width="2"/>
     <!-- second paw peeking at the left edge -->
     <ellipse cx="392" cy="650" rx="44" ry="26" fill="url(#fur)" transform="rotate(12 392 650)"/>
     <path d="M 378 644 q 2 10 -2 16" stroke="#d9b98a" stroke-width="3" stroke-linecap="round" fill="none"/>
@@ -199,8 +203,6 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" 
     <path d="M 820 830 q 50 -22 104 -2 q -10 18 -30 16 q 30 12 18 34 q -40 10 -70 -8 q -30 -16 -22 -40 Z" fill="none" stroke="#a83a34" stroke-width="4" opacity="0.7"/>
     <path d="M 826 878 q 46 18 92 2" fill="none" stroke="#a83a34" stroke-width="4" opacity="0.7"/>
     <path d="M 838 812 q 34 40 20 84" fill="none" stroke="#f2a49a" stroke-width="4" opacity="0.8"/>
-    <!-- loose strand curling toward the box -->
-    <path d="M 818 862 Q 760 880 716 868 Q 690 860 682 842" fill="none" stroke="#d95f55" stroke-width="6" stroke-linecap="round"/>
     <ellipse cx="872" cy="908" rx="52" ry="10" fill="#7a5a33" opacity="0.18" filter="url(#soft)"/>
   </g>
 
