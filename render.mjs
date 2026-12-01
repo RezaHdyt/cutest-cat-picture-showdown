@@ -55,6 +55,8 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" 
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="6"/>
     </filter>
+    <clipPath id="eyeL"><ellipse cx="420" cy="428" rx="46" ry="44"/></clipPath>
+    <clipPath id="eyeR"><ellipse cx="604" cy="428" rx="46" ry="44"/></clipPath>
   </defs>
 
   <!-- warm plain background -->
@@ -116,8 +118,8 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" 
 
     <!-- head -->
     <ellipse cx="512" cy="420" rx="205" ry="185" fill="url(#fur)"/>
-    <!-- ginger cap patch on forehead -->
-    <path d="M 380 300 Q 512 218 644 300 Q 648 330 622 338 Q 606 316 584 336 Q 566 318 540 338 Q 512 320 484 338 Q 458 318 440 336 Q 418 316 402 338 Q 376 330 380 300 Z" fill="url(#ginger)" opacity="0.92"/>
+    <!-- ginger cap patch on forehead, edges feathered into fur -->
+    <path d="M 380 300 Q 512 218 644 300 Q 648 330 622 338 Q 606 316 584 336 Q 566 318 540 338 Q 512 320 484 338 Q 458 318 440 336 Q 418 316 402 338 Q 376 330 380 300 Z" fill="url(#ginger)" opacity="0.88" filter="url(#soft)"/>
     <!-- forehead stripes -->
     <path d="M 470 268 q 6 22 -2 34" stroke="#dd8f3e" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8"/>
     <path d="M 512 262 q 0 24 0 36" stroke="#dd8f3e" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.8"/>
@@ -126,34 +128,36 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" 
     <path d="M 322 470 q -18 26 4 44 q 20 14 34 -4" stroke="#f0d5a4" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9"/>
     <path d="M 702 470 q 18 26 -4 44 q -20 14 -34 -4" stroke="#f0d5a4" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9"/>
 
-    <!-- eyes: big, round, soft, looking slightly up -->
+    <!-- eyes: smaller, half-lidded, sleepy gaze down toward the yarn ball -->
     <g>
-      <ellipse cx="420" cy="420" rx="52" ry="58" fill="#ffffff"/>
-      <ellipse cx="604" cy="420" rx="52" ry="58" fill="#ffffff"/>
-      <circle cx="424" cy="406" r="30" fill="#5a3d24"/>
-      <circle cx="600" cy="406" r="30" fill="#5a3d24"/>
-      <circle cx="424" cy="406" r="14" fill="#2b1d10"/>
-      <circle cx="600" cy="406" r="14" fill="#2b1d10"/>
-      <circle cx="412" cy="392" r="9" fill="#ffffff"/>
-      <circle cx="588" cy="392" r="9" fill="#ffffff"/>
-      <circle cx="432" cy="416" r="4" fill="#ffffff" opacity="0.9"/>
-      <circle cx="608" cy="416" r="4" fill="#ffffff" opacity="0.9"/>
-      <!-- soft lashes -->
-      <path d="M 372 388 q 10 -12 24 -14" stroke="#8a6a45" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <path d="M 652 388 q -10 -12 -24 -14" stroke="#8a6a45" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <ellipse cx="420" cy="428" rx="46" ry="44" fill="#ffffff"/>
+      <ellipse cx="604" cy="428" rx="46" ry="44" fill="#ffffff"/>
+      <circle cx="428" cy="438" r="24" fill="#5a3d24"/>
+      <circle cx="612" cy="438" r="24" fill="#5a3d24"/>
+      <circle cx="428" cy="438" r="11" fill="#2b1d10"/>
+      <circle cx="612" cy="438" r="11" fill="#2b1d10"/>
+      <circle cx="420" cy="428" r="7" fill="#ffffff"/>
+      <circle cx="604" cy="428" r="7" fill="#ffffff"/>
+      <circle cx="436" cy="446" r="3" fill="#ffffff" opacity="0.9"/>
+      <circle cx="620" cy="446" r="3" fill="#ffffff" opacity="0.9"/>
+      <!-- sleepy upper lids -->
+      <g clip-path="url(#eyeL)"><path d="M 370 378 L 470 378 L 470 424 Q 420 412 370 424 Z" fill="#fbeecf"/></g>
+      <g clip-path="url(#eyeR)"><path d="M 554 378 L 654 378 L 654 424 Q 604 412 554 424 Z" fill="#fbeecf"/></g>
+      <!-- lid lines -->
+      <path d="M 374 424 Q 420 412 466 424" stroke="#d9b98a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <path d="M 558 424 Q 604 412 650 424" stroke="#d9b98a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <!-- soft lashes on the lid edge -->
+      <path d="M 378 414 q -10 -8 -18 -6" stroke="#8a6a45" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M 646 414 q 10 -8 18 -6" stroke="#8a6a45" stroke-width="4" stroke-linecap="round" fill="none"/>
     </g>
 
     <!-- nose -->
     <path d="M 496 486 Q 512 478 528 486 Q 528 502 512 508 Q 496 502 496 486 Z" fill="#e78a97"/>
     <path d="M 496 486 Q 512 478 528 486 Q 528 496 512 500 Q 496 496 496 486 Z" fill="#f2a3ae"/>
 
-    <!-- YAWN: wide open mouth with tiny pink tongue -->
-    <ellipse cx="512" cy="556" rx="46" ry="40" fill="#7c2f33"/>
-    <ellipse cx="512" cy="556" rx="46" ry="40" fill="none" stroke="#c98a6a" stroke-width="3" opacity="0.6"/>
-    <ellipse cx="512" cy="572" rx="30" ry="24" fill="url(#tongue)"/>
-    <path d="M 492 566 q 20 8 40 0" stroke="#d65a72" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <!-- upper lip line into the yawn -->
-    <path d="M 470 520 q 42 14 84 0" stroke="#c98a6a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <!-- contented smile: small, soft, closed -->
+    <path d="M 486 540 Q 499 554 512 540 Q 525 554 538 540" stroke="#b06a4a" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M 512 540 q 0 8 -2 12" stroke="#b06a4a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
 
     <!-- whiskers -->
     <g stroke="#a98f6d" stroke-width="4" stroke-linecap="round" opacity="0.85">
